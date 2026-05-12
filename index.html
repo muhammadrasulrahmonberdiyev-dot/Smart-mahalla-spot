@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Mahalla Sport | Jahon darajasidagi Mahalla Sport Platformasi</title>
+    <meta name="description" content="Smart Mahalla Sport — O'zbekiston va dunyoda sport hamjamiyati uchun zamonaviy, ishonchli va raqamli platforma." />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <meta property="og:title" content="Smart Mahalla Sport" />
+    <meta property="og:type" content="website" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;500;400&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/1b62c5e403.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- ============ COIN FLOATING WIDGET ============ -->
+<div class="coin-widget" id="coinWidget">
+    <div class="coin-widget__icon">🪙</div>
+    <div class="coin-widget__info">
+        <span class="coin-widget__label">Coinlar</span>
+        <span class="coin-widget__amount" id="coinDisplay">0</span>
+    </div>
+    <button class="coin-widget__shop-btn" onclick="scrollToShop()">🛒 Shop</button>
+</div>
+
+<!-- ================= HEADER ================ -->
+<header class="header" id="header">
+    <div class="container header__container">
+        <a href="#" class="logo" title="Smart Mahalla Sport">
+            <img style="height: 90px; width: 120px; padding-right: 0px;" src="img/d8abb1da-a777-4412-a70c-a8fb72ed8ca7_removalai_preview.png" alt="Smart Mahalla Sport Logo" />
+        
+        </a>
+        <nav class="navbar" id="navbar">
+            <ul class="navbar__list" id="navbarMenu">
+                <li><a href="#about" class="nav__link">Biz haqimizda</a></li>
+                <li><a href="#services" class="nav__link">Xizmatlar</a></li>
+                <li><a href="#location" class="nav__link">Lokatsiya</a></li>
+                <li><a href="#battle" class="nav__link">⚔️ Battle</a></li>
+                <li><a href="#shop" class="nav__link">🛒 Shop</a></li>
+                <li><a href="#analytics" class="nav__link">Statistika</a></li>
+                <li><a href="#partners" class="nav__link">Hamkorlar</a></li>
+                <li><a href="#blog" class="nav__link">Yangiliklar</a></li>
+                <li><a href="#contact" class="nav__cta btn btn--secondary">Aloqa</a></li>
+            </ul>
+        </nav>
+        <div class="header__coin-badge">
+            <span>🪙</span>
+            <span id="headerCoinDisplay">0</span>
+        </div>
+        <button class="menu-btn" id="menuBtn" aria-label="Menuni ochish/berkitish">
+            <span class="menu-btn__bar"></span>
+            <span class="menu-btn__bar"></span>
+            <span class="menu-btn__bar"></span>
+        </button>
+    </div>
+</header>
+
+<!-- ================== HERO ================ -->
+<section class="hero" id="hero">
+    <div class="container hero__container">
+        <div class="hero__content">
+            <h1>Mahalla sportini raqamli jahon bilan <span class="highlight">birlashtiramiz</span></h1>
+            <p class="hero__desc">
+                O'zbekiston va Markaziy Osiyodagi eng zamonaviy sport platformasi: mahalla sport turlari, klublar, musobaqalar, statistikalar va global hamkorlik!
+            </p>
+            <div class="hero__actions">
+                <a href="#services" class="btn btn--primary">Xizmatlardan foydalanish</a>
+                <a href="#battle" class="btn btn--battle">⚔️ Battle boshlash</a>
+            </div>
+            <div class="hero__stats">
+                <div><strong data-stat="communities">300+</strong><span>Mahalla</span></div>
+                <div><strong data-stat="athletes">12000+</strong><span>Sportchi</span></div>
+                <div><strong data-stat="tournaments">170+</strong><span>Turnirlar</span></div>
+            </div>
+        </div>
+        <div class="hero__visual">
+            <div class="hero__globe"></div>
+            <img src="img/prosta_rasm-removebg-preview.png" loading="lazy" alt="Global sport illustration" />
+        </div>
+    </div>
+    <div class="hero__bg-blur"></div>
+</section>
+
+<!-- ==================== ABOUT ===================== -->
+<section class="section about" id="about">
+    <div class="container about__container">
+        <div class="about__info">
+            <h2 class="section__title">Smart Mahalla Sport: <span class="highlight">Global</span> sport platformasi</h2>
+            <p style="font-size: 20px;">
+                Biz mahalla darajasida sportni ilgari suramiz va elektron boshqaruv, jamoani rivojlantirish hamda hamkorlik uchun zamonaviy imkoniyatlarni taqdim qilamiz.
+                <br>
+                Ushbu loyiha "Inson qadri uchun" tamoyili asosida har bir fuqaro uchun sportni qulay va interaktiv qilishga yo'naltirilgan.
+                <ul>
+                    <li style="font-size: 20px;">— Sport klublari va federatsiyalar bilan to'g'ridan-to'g'ri muloqot</li>
+                    <li style="font-size: 20px;">— Onlayn musobaqalar va natijalar statistikasi</li>
+                    <li style="font-size: 20px;">— Ekspert tahlil va professional jamoa amaliyoti</li>
+                </ul>
+            </p>
+        </div>
+        <div class="about__illustration">
+            <img src="img/unnamed-removebg-preview.png" alt="About Smart Mahalla Sport" loading="lazy" />
+        </div>
+    </div>
+</section>
+
+<!-- ==================== SERVICES ================== -->
+<section class="section services" id="services">
+    <div class="container">
+        <h2 class="section__title">Xizmatlarimiz</h2>
+        <div class="services__list">
+            <div class="service">
+                <i class="fas fa-chart-line service__icon service__icon--accent"></i>
+                <h3>Sport monitoring va natijalar platformasi</h3>
+                <p>Jonli va real-vaqt statistikasi, sportchilar natijalari va turli sport turlari bo'yicha reytinglar.</p>
+            </div>
+            <div class="service">
+                <i class="fas fa-trophy service__icon"></i>
+                <h3>Turnir va musobaqalar boshqaruvi</h3>
+                <p>Mahalla, shahar va respublika miqyosidagi musobaqalarni tashkil etish va raqamlashtirish.</p>
+            </div>
+            <div class="service">
+                <i class="fas fa-users-cog service__icon"></i>
+                <h3>Jamoaviy boshqaruv ecosystem</h3>
+                <p>To'liq sport jamoasi, murabbiylar, federatsiyalar va murabbiylarni boshqarish.</p>
+            </div>
+            <div class="service">
+                <i class="fas fa-globe-americas service__icon service__icon--alt"></i>
+                <h3>Global hamkorlik va partnyorlik</h3>
+                <p>Qit'alararo sport infratuzilmalar bilan hamkorlik va xalqaro musobaqalarga integratsiya.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== LOCATION MAP ==================== -->
+<section class="section location" id="location">
+    <div class="container">
+        <h2 class="section__title">📍 Mahalla <span class="highlight">Lokatsiyalari</span></h2>
+        <p class="section__sub">O'zbekiston bo'ylab 300+ mahalla sport markazlari xaritada ko'rsatilgan</p>
+
+        <div class="location__controls">
+            <div class="location__search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="locationSearch" placeholder="Mahalla yoki shahar qidirish..." />
+            </div>
+            <div class="location__filters">
+                <button class="loc-filter active" data-filter="all">Barchasi</button>
+                <button class="loc-filter" data-filter="futbol">⚽ Futbol</button>
+                <button class="loc-filter" data-filter="basketball">🏀 Basketball</button>
+                <button class="loc-filter" data-filter="boxing">🥊 Boks</button>
+                <button class="loc-filter" data-filter="tennis">🎾 Tennis</button>
+            </div>
+        </div>
+
+        <div class="location__wrapper">
+            <div id="mainMap" class="location__map"></div>
+            <div class="location__sidebar">
+                <h3>Mahallalar ro'yxati</h3>
+                <div class="location__list" id="locationList"></div>
+            </div>
+        </div>
+
+        <div class="location__stats-bar">
+            <div class="loc-stat"><i class="fas fa-map-marker-alt"></i><strong>2000+</strong><span>Mahalla</span></div>
+            <div class="loc-stat"><i class="fas fa-city"></i><strong>12</strong><span>Viloyat</span></div>
+            <div class="loc-stat"><i class="fas fa-running"></i><strong>170,000+</strong><span>Sportchi</span></div>
+            <div class="loc-stat"><i class="fas fa-dumbbell"></i><strong>114</strong><span>Sport turi</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== ONLINE BATTLE ==================== -->
+<section class="section battle" id="battle">
+    <div class="container">
+        <h2 class="section__title">⚔️ Online <span class="highlight">Battle</span> Tizimi</h2>
+        <p class="section__sub">Boshqa mahallalar bilan raqobatlashing, coin yutib oling!</p>
+
+        <!-- USER PROFILE -->
+        <div class="battle__profile-setup" id="battleProfileSetup">
+            <div class="battle__profile-card">
+                <div class="profile__avatar" id="profileAvatar">🧑‍🤝‍🧑</div>
+                <div class="profile__info">
+                    <input type="text" id="playerNameInput" placeholder="Ismingizni kiriting..." class="profile__name-input" maxlength="20"/>
+                    <button class="btn btn--primary" onclick="setPlayerName()">Kirish →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="battle__main" id="battleMain" style="display:none;">
+            <!-- PLAYER STATS -->
+            <div class="battle__player-stats">
+                <div class="player-stat-card">
+                    <span class="psc__icon">👤</span>
+                    <div>
+                        <strong id="playerNameDisplay">-</strong>
+                        <span>Sportchi</span>
+                    </div>
+                </div>
+                <div class="player-stat-card">
+                    <span class="psc__icon">🏆</span>
+                    <div>
+                        <strong id="playerWins">0</strong>
+                        <span>G'alaba</span>
+                    </div>
+                </div>
+                <div class="player-stat-card">
+                    <span class="psc__icon">⚔️</span>
+                    <div>
+                        <strong id="playerBattles">0</strong>
+                        <span>Janglar</span>
+                    </div>
+                </div>
+                <div class="player-stat-card">
+                    <span class="psc__icon">🪙</span>
+                    <div>
+                        <strong id="playerCoinsDisplay">0</strong>
+                        <span>Coinlar</span>
+                    </div>
+                </div>
+                <div class="player-stat-card">
+                    <span class="psc__icon">🎖️</span>
+                    <div>
+                        <strong id="playerRank">Yangi boshlovchi</strong>
+                        <span>Daraja</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BATTLE ARENA -->
+            <div class="battle__arena" id="battleArena">
+                <div class="arena__tabs">
+                    <button class="arena__tab active" data-tab="lobby" onclick="switchTab('lobby')">🏟️ Lobby</button>
+                    <button class="arena__tab" data-tab="active" onclick="switchTab('active')">⚔️ Faol Janglar</button>
+                    <button class="arena__tab" data-tab="leaderboard" onclick="switchTab('leaderboard')">🏆 Reyting</button>
+                </div>
+
+                <!-- LOBBY TAB -->
+                <div class="tab-panel active" id="tab-lobby">
+                    <div class="lobby__create">
+                        <h3>Yangi Battle yaratish</h3>
+                        <div class="lobby__form">
+                            <select id="battleSport" class="lobby__select">
+                                <option value="futbol">⚽ Futbol</option>
+                                <option value="basketball">🏀 Basketball</option>
+                                <option value="boxing">🥊 Boks</option>
+                                <option value="tennis">🎾 Tennis</option>
+                                <option value="chess">♟️ Shaxmat</option>
+                            </select>
+                            <select id="battleBet" class="lobby__select">
+                                <option value="50">💰 50 Coin</option>
+                                <option value="100">💰 100 Coin</option>
+                                <option value="200">💰 200 Coin</option>
+                                <option value="500">💰 500 Coin</option>
+                            </select>
+                            <button class="btn btn--battle" onclick="createBattle()">⚔️ Battle Yaratish</button>
+                        </div>
+                    </div>
+                    <div class="lobby__rooms" id="lobbyRooms">
+                        <h3>Mavjud Battlelar</h3>
+                        <div id="roomsList"></div>
+                    </div>
+                </div>
+
+                <!-- ACTIVE BATTLE TAB -->
+                <div class="tab-panel" id="tab-active">
+                    <div class="active-battle__container" id="activeBattleContainer">
+                        <div class="no-battle">Hozircha faol jang yo'q. Lobby'dan battle qo'shing!</div>
+                    </div>
+                </div>
+
+                <!-- LEADERBOARD TAB -->
+                <div class="tab-panel" id="tab-leaderboard">
+                    <div class="leaderboard" id="leaderboardList">
+                        <div class="leaderboard__header">
+                            <span>#</span><span>Sportchi</span><span>G'alabalar</span><span>Coinlar</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BATTLE MODAL -->
+        <div class="battle-modal" id="battleModal" style="display:none;">
+            <div class="battle-modal__content">
+                <div class="battle-modal__vs">
+                    <div class="vs-player" id="vsPlayer1">
+                        <div class="vs-avatar">🧑</div>
+                        <strong id="vsName1">-</strong>
+                    </div>
+                    <div class="vs-center">
+                        <div class="vs-text">VS</div>
+                        <div class="battle-timer" id="battleTimer">10</div>
+                        <div class="vs-sport" id="vsSport">⚽</div>
+                    </div>
+                    <div class="vs-player" id="vsPlayer2">
+                        <div class="vs-avatar">🤺</div>
+                        <strong id="vsName2">Bot</strong>
+                    </div>
+                </div>
+                <div class="battle-modal__actions">
+                    <button class="btn btn--battle" onclick="performBattleAction('attack')">⚔️ Hujum</button>
+                    <button class="btn btn--ghost" onclick="performBattleAction('defend')">🛡️ Himoya</button>
+                    <button class="btn btn--accent" onclick="performBattleAction('skill')">✨ Mahorat</button>
+                </div>
+                <div class="battle-log" id="battleLog"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =================== ANALYTICS / STATS ========== -->
+<section class="section analytics" id="analytics">
+    <div class="container analytics__container">
+        <div class="analytics__block">
+            <div class="stats">
+                <div class="stats__item">
+                    <i class="fas fa-users stats__icon"></i>
+                    <div><span data-animate-number="170000">0</span>+<br><span>Aktiv ishtirokchilar</span></div>
+                </div>
+                <div class="stats__item">
+                    <i class="fas fa-futbol stats__icon"></i>
+                    <div><span data-animate-number="114">0</span><br><span>Turli sport turlari</span></div>
+                </div>
+                <div class="stats__item">
+                    <i class="fas fa-trophy stats__icon"></i>
+                    <div><span data-animate-number="210">0</span><br><span>Turnirlar</span></div>
+                </div>
+                <div class="stats__item">
+                    <i class="fas fa-handshake stats__icon"></i>
+                    <div><span data-animate-number="460">0</span><br><span>Global hamkorlar</span></div>
+                </div>
+            </div>
+            <div class="analytics__desc">
+                <h3>Keng statistik tahlil</h3>
+                <p>Platforma yordamida real-vaqt statistika, jamoalar harakati va sport natijalari monitoring qilinadi.</p>
+            </div>
+        </div>
+        <div class="analytics__visual">
+            <img src="img/download-removebg-preview.png" alt="Analytics dashboard"/>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== SHOP ===================== -->
+<section class="section shop" id="shop">
+    <div class="container">
+        <h2 class="section__title">🛒 Coin <span class="highlight">Shop</span></h2>
+        <p class="section__sub">Coinlaringizni sarflang va eksklyuziv sportchi bonuslarini qo'lga kiriting!</p>
+
+        <div class="shop__balance-bar">
+            <div class="shop__balance">
+                <span>🪙</span>
+                <strong id="shopCoinBalance">0</strong>
+                <span>coiningiz bor</span>
+            </div>
+            <button class="btn btn--accent btn--sm" onclick="earnFreeCoins()">🎁 Bepul 100 Coin</button>
+        </div>
+
+        <div class="shop__tabs">
+            <button class="shop__tab active" data-category="all" onclick="filterShop('all')">Barchasi</button>
+            <button class="shop__tab" data-category="badge" onclick="filterShop('badge')">🏅 Nishonlar</button>
+            <button class="shop__tab" data-category="boost" onclick="filterShop('boost')">⚡ Boostlar</button>
+            <button class="shop__tab" data-category="avatar" onclick="filterShop('avatar')">🎭 Avatarlar</button>
+            <button class="shop__tab" data-category="jersey" onclick="filterShop('jersey')">👕 Kiyim</button>
+        </div>
+
+        <div class="shop__grid" id="shopGrid"></div>
+
+        <div class="shop__inventory">
+            <h3>🎒 Mening inventarim</h3>
+            <div class="inventory__grid" id="inventoryGrid">
+                <p class="empty-inventory">Hali hech narsa sotib olinmagan.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== PARTNERS =================== -->
+<section class="section partners" id="partners">
+    <div class="container">
+        <h2 class="section__title">Hamkorlarimiz va ishonchli partnerlar</h2>
+        <div class="partners__carousel" id="partnersCarousel">
+            <div class="partners__item"><img src="img/b1891ee7-67ca-4aee-8967-71550e75cc72_removalai_preview.png" alt="CHirchiq shahar hokimligi"></div>
+            <div  style="width: 250px;  height: 250px;" class="partners__item"><img src="img/b1891ee7-67ca-4aee-8967-71550e75cc72_removalai_preview.png" alt="Olympic IOC"></div>
+            <div style="width: 250px; height: 250px;" class="partners__item"><img src="img2/Asian_Football_Confederation_logo_2025.svg-removebg-preview.png" alt="AFC"></div>
+            <div style="width: 250px; height: 250px;" class="partners__item"><img src="img/d4d269a5-88f5-4529-b579-c2b526d28a33_removalai_preview.png" alt="AFC"></div>
+            <div style="width: 250px; height: 250px;" class="partners__item"><img src="img/aa2cb712-d7cf-4eda-9148-77a2d7059765_removalai_preview.png" alt="AFC"></div>
+            <div style="width: 250px; height: 250px;" class="partners__item"><img src="img/5cc09158-43de-4677-b724-a1474310259d_removalai_preview.png" alt="AFC"></div>
+        </div>
+    </div>
+</section>
+
+<!-- =================== TEAM ======================== -->
+<section class="section team" id="team">
+    <div class="container">
+        <h2 class="section__title">Bizning Jamoa</h2>
+        <div class="team__list">
+            <div class="team__item">
+                <img src="img/imgimgggiigigiigiig.JPG" />
+                <h4>Axadov Baxtiyor Axror o'g'li</h4>
+                <span>Loyiha rahbari</span>
+                <p>Chirchiq davlat pedagogika universiteti magistranti.</p>
+            </div>
+            <div class="team__item">
+                <img src="img-1212/5f116f1e-2d70-4fb2-89c1-33f2ba245c92_removalai_preview.png" />
+                <h4>Turdiyeva Hilola Ravub qizi</h4>
+                <span>Loyiha koordinatori</span>
+                <p>Chirchiq davlat pedagogika universiteti magistranti.</p>
+            </div>
+            <div class="team__item">
+                <img src="img-1212/cba9e894-3a14-4c3b-8e2b-2e35d16ce4cb_removalai_preview.png" /> 
+                <h4>Toshboltayev Arabboy</h4>
+                <span>Texnik ishlar bo'yicha rahbar o'rinbosari</span>
+                <p>Texnik tahlilchi, AI va BigData bo'yicha ekspert.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================ CLIENT REVIEWS ================= -->
+<section class="section testimonials" id="reviews">
+    <div class="container testimonials__container">
+        <h2 class="section__title">Global review va feedbacklar</h2>
+        <div class="testimonials__carousel" id="testimonialCarousel">
+            <div class="testimonial">
+                <div class="testimonial__text">"Smart Mahalla Sport xalqaro musobaqalar ekotizimiga kiritilishi, real-time tahlil va boshqaruv juda yuqori saviyada!"</div>
+                <div class="testimonial__author">
+                    <img src="https://randomuser.me/api/portraits/men/22.jpg"/>
+                    <div><strong>Jean Dupont</strong><br><span>UEFA International Manager</span></div>
+                </div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial__text">"Uchinchi yil davomida platformadan foydalanamiz – yagona joyda barcha sport statistikasi, prognozlar va hamkorlik!"</div>
+                <div class="testimonial__author">
+                    <img src="https://randomuser.me/api/portraits/women/40.jpg"/>
+                    <div><strong>Kazue Hayashi</strong><br><span>Asia Sport Federation</span></div>
+                </div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial__text">"Mahalladan boshlab global hamkorlikka — professional jamoa va IT echimlar!"</div>
+                <div class="testimonial__author">
+                    <img src="https://randomuser.me/api/portraits/men/7.jpg"/>
+                    <div><strong>Mehmet Koç</strong><br><span>FIFA IT Advisor</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================== BLOG ================== -->
+<section class="section blog" id="blog">
+    <div class="container">
+        <h2 class="section__title">Yangiliklar & Blog</h2>
+        <div class="blog__list">
+            <article class="blog__item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEEF4LNWRokTDuqph8lh8mk-RnO4VHKGegtw&s" alt="Digital sport ekotizimi" />
+                <div>
+                    <h4>2026-yil: O'zbekistonda raqamli sport ekotizimi trend</h4>
+                    <p>Smart Mahalla Sport platformasi asosida 300+ mahalla sport turlari raqamlashtirdi.</p>
+                    <a href="#" class="blog__link">To'liq o'qish</a>
+                </div>
+            </article>
+            <article class="blog__item">
+                <img src="https://lh3.googleusercontent.com/proxy/1B9GfZSizwJ_kuzttAnE3z39hXFl-MX7cvzD28096fE4Jz8RerGP6DstXBMI3KQ1mL0_FDHg-HLOdTii2lQj0MaghUOe9AEeQnmlTpZ_FPq0" alt="Training camp" />
+                <div>
+                    <h4>Markaziy Osiyoda birinchi sport treninglar ekotizimi</h4>
+                    <p>Sportchilar uchun AI-podstavka va trainer dasturi orqali treninglar monitoring qilinmoqda.</p>
+                    <a href="#" class="blog__link">To'liq o'qish</a>
+                </div>
+            </article>
+            <article class="blog__item">
+                <img src="https://www.alt.ac.uk/sites/default/files/images/page/Awards%202025%20News%20Images%20%2812%29.png" alt="International awards" />
+                <div>
+                    <h4>Smart Mahalla Sport — Global mukofotlar sohibi</h4>
+                    <p>Yevropa va Osiyo sport forumi doirasida eng innovatsion loyiha deb tan olindi.</p>
+                    <a href="#" class="blog__link">To'liq o'qish</a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ============== CONTACT =============== -->
+<section class="section contact" id="contact">
+    <div class="container contact__container">
+        <h2 class="section__title">Biz bilan bog'laning</h2>
+        <div class="contact__form-block">
+            <form id="contactForm" class="contact__form" novalidate autocomplete="off">
+                <div class="form__row">
+                    <label for="contactName">Ism Familya</label>
+                    <input type="text" id="contactName" name="name" required placeholder="To'liq ismingiz">
+                    <span class="form__error"></span>
+                </div>
+                <div class="form__row">
+                    <label for="contactEmail">Email</label>
+                    <input type="email" id="contactEmail" name="email" required placeholder="email@mail.com">
+                    <span class="form__error"></span>
+                </div>
+                <div class="form__row">
+                    <label for="contactMsg">Xabar</label>
+                    <textarea id="contactMsg" name="message" rows="4" required placeholder="Savol va takliflaringiz"></textarea>
+                    <span class="form__error"></span>
+                </div>
+                <div class="form__row">
+                    <button type="submit" class="btn btn--primary">Xabar yuborish</button>
+                </div>
+                <div id="formStatus" class="form__status"></div>
+            </form>
+            <div class="contact__info">
+                <p><i class="fas fa-envelope"></i> info@smartmahallasport.uz</p>
+                <p><i class="fas fa-phone"></i> +998 90 123-45-67</p>
+                <p><i class="fas fa-map-marker-alt"></i> Toshkent, O'zbekiston</p>
+                <div class="contact__social">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container footer__container">
+        <div class="footer__logo">
+            <span>Smart Mahalla <strong>Sport</strong></span>
+        </div>
+        <nav class="footer__nav">
+            <a href="#about">Biz haqimizda</a>
+            <a href="#services">Xizmatlar</a>
+            <a href="#location">Lokatsiya</a>
+            <a href="#battle">Battle</a>
+            <a href="#shop">Shop</a>
+            <a href="#blog">Yangiliklar</a>
+        </nav>
+        <div class="footer__copy">
+            &copy; 2026 Smart Mahalla Sport. Barcha huquqlar himoyalangan.
+        </div>
+    </div>
+</footer>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
